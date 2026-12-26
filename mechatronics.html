@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Kanso, mechatronics</title>
+<meta name="claude:search" content="Mechatronics projects by an engineer in Beirut. It opens on a live simulation of a robot that scans a room with a laser and draws the map; visitors tap to send it somewhere. A line-following robot can be tuned with a slider.">
+<meta name="description" content="Robots by Ali Kanso: a 2D mapping robot and a line-following robot.">
+<meta property="og:title" content="Ali Kanso, mechatronics">
+<meta property="og:description" content="Robots by Ali Kanso: a 2D mapping robot and a line-following robot.">
+<meta property="og:url" content="https://ali.mechatech.me/mechatronics.html">
+<link rel="canonical" href="https://ali.mechatech.me/mechatronics.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2327'/%3E%3Cpath d='M7 8h18v13h-4v4H11v-4H7z' fill='%23fff'/%3E%3Cpath d='M11 8v6M14.300 8v6M17.700 8v6M21 8v6' stroke='%230f7a48' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+.map canvas{width:100%;aspect-ratio:160/140;cursor:crosshair;touch-action:manipulation}
+.map p{font-size:15px;line-height:1.45;color:#d5dbde;display:flex;flex-wrap:wrap;gap:2px 22px;justify-content:space-between;margin-top:12px}
+.map b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<header class="dark top"><div class="in">
+  <nav aria-label="Main"><a href="#robots">Projects</a><a href="#study">Education</a><a href="#contact">Contact</a><a class="other" href="index.html">Back to IT support</a></nav>
+  <div class="split"><div><h1>Mechatronics</h1><p class="role">Robots by Ali Kanso</p>
+    <p class="say">I like robots that sense what is around them and decide what to do next. These are two I built.</p>
+    <div class="acts"><a class="btn fill" href="#robots">See the projects</a><a class="btn" href="assets/Ali_Kanso_Mechatronics_Resume.pdf" download>Download resume</a></div><p class="reach"><a href="tel:+96171668224">+961 71 668 224</a><a href="mailto:ali@mechatech.me">ali@mechatech.me</a></p></div>
+  <div class="map"><canvas id="map" role="img" aria-label="Simulation: a small robot drives through a computer lab, scanning with a laser and drawing the map as it goes"></canvas>
+    <p><span>A simulation of my senior project. Tap the map to send the robot there.</span><b id="done">Mapping</b></p></div></div>
+</div></header>
+<main>
+<style>
+.robots{background:#2a3237;color:#fff;padding:clamp(64px,8vw,120px) var(--pad)}
+.lead{font-size:19px;color:#d5dbde;max-width:38em;margin-top:18px}
+.bot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 5vw;align-items:center;margin-top:clamp(48px,6vw,90px)}
+.bot h3{font-size:clamp(28px,3.2vw,44px)}
+.bot p{margin-top:14px;color:#d5dbde;max-width:34em}
+.bot ul{margin:18px 0 0;padding-left:1.15em}.bot li{margin-top:6px}.bot li::marker{color:var(--amber)}
+.bot p.parts{color:#fff;font-weight:600}
+.car{display:block;width:100%}
+.floor{background:#fff;border-radius:14px;overflow:hidden;color:var(--ink)}
+.floor canvas{display:block;width:100%;aspect-ratio:900/520}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center;justify-content:space-between;padding:14px 22px 20px;background:#dfe4e6}
+.ctl label{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-weight:600}
+.ctl input{width:190px;height:44px;margin:0;accent-color:var(--green)}
+.ir{display:flex;gap:7px;align-items:center;font-weight:600}
+.ir i{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink)}.ir i.on{background:var(--amber)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 5vw;margin-top:clamp(50px,6vw,90px);padding-top:32px;border-top:2px solid #fff}
+.tools h3{font-size:24px}.tools p{margin-top:8px;color:#d5dbde}
+@media(max-width:820px){.bot,.tools{grid-template-columns:minmax(0,1fr)}}
+.spin{animation:spin 1.6s linear infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes spin{to{transform:rotate(360deg)}}
+.beam{transform-origin:330px 128px;animation:beam 3.2s ease-in-out infinite alternate}@keyframes beam{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+</style>
+<section class="robots" id="robots"><div class="in">
+  <h2>Projects</h2>
+  <article class="bot">
+    <div><h3>2D mapping robot</h3><p>My senior project. A small car that spins a laser, measures the distance to everything around it, and draws a map while it drives.</p>
+      <ul><li>Builds the map in real time from laser scans</li><li>Plans a path and avoids obstacles</li><li>Runs on a small computer inside the robot</li></ul>
+      <p class="parts">Raspberry Pi 4, RPLidar A1, Ubuntu Linux, ROS Noetic, Hector SLAM</p></div>
+    <svg class="car" viewBox="0 0 680 400" role="img" aria-label="Drawing of the mapping robot with its laser scanner on top">
+      <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#3ddc84" stop-opacity=".75"/><stop offset="1" stop-color="#3ddc84" stop-opacity="0"/></linearGradient></defs>
+      <rect y="352" width="680" height="3" fill="#5f6c73"/><ellipse cx="300" cy="356" rx="250" ry="13" fill="#12171a"/>
+      <g class="beam"><path d="M330 128L680 60V190z" fill="url(#b)" opacity=".5"/><path d="M330 128H680" stroke="#a6f0c8" stroke-width="3"/></g>
+      <path d="M92 236h400l22 26v34H70v-34z" fill="#1b9a5f"/><path d="M70 262h444v34H70z" fill="#0f7a48"/><path d="M92 236h400l5 6H87z" fill="#8fe3b7"/>
+      <path d="M128 172h316v12H128z" fill="#dfe4e6"/><path d="M128 184h316v5H128z" fill="#a9b3b8"/><path d="M146 189h9v47h-9zM417 189h9v47h-9zM282 189h9v47h-9z" fill="#cfd6d8"/>
+      <path d="M172 214h92v22h-92z" fill="#2f63c0"/><path d="M172 214h92v5h-92z" fill="#7da2ea"/><path d="M182 201h24v13h-24zM212 205h16v9h-16zM236 197h20v17h-20z" fill="#dfe4e6"/><circle cx="184" cy="226" r="3" fill="#fff"/>
+      <path d="M306 208h98v28h-98z" fill="#343c42"/><path d="M306 208h98v7h-98z" fill="#5f6c73"/><path d="M316 222h40v5h-40z" fill="#f5a623"/>
+      <path d="M256 214C286 196 268 178 300 172M404 220c30-6 24-34 6-48" fill="none" stroke="#f5a623" stroke-width="5"/>
+      <path d="M272 142h116v30H272z" fill="#343c42"/><path d="M272 142h116v6H272z" fill="#5f6c73"/><path d="M284 108h92q8 0 8 8v26H276v-26q0-8 8-8z" fill="#465157"/><path d="M284 108h92q8 0 8 8v4H276v-4q0-8 8-8z" fill="#7d8a91"/><circle cx="352" cy="128" r="8" fill="#a6f0c8"/><circle cx="310" cy="128" r="8" fill="#12171a"/>
+      <g id="wh"><circle cx="156" cy="306" r="49" fill="#0d1113"/><circle cx="156" cy="306" r="49" fill="none" stroke="#48535a" stroke-width="7" stroke-dasharray="9 8"/><g class="spin"><circle cx="156" cy="306" r="29" fill="#dfe4e6"/><path d="M156 280v52M130 306h52M138 288l36 36M174 288l-36 36" stroke="#7d8a91" stroke-width="6"/><circle cx="156" cy="306" r="9" fill="#0d1113"/></g></g><use href="#wh" x="272"/>
+    </svg>
+  </article>
+  <article class="bot">
+    <div><h3>Line-following robot</h3><p>Sensors under the front look for the black line, and the code steers to keep it in the middle. Change the steering and watch what happens.</p>
+      <ul><li>Sensor row that finds the line</li><li>PID control of the motor speeds</li><li>Corrects its path as it drives</li></ul>
+      <p class="parts">Arduino, C++, infrared sensors</p></div>
+    <div class="floor"><canvas id="line" role="img" aria-label="Simulation: a small robot follows a black line around a track"></canvas>
+      <div class="ctl"><label for="gain">Steering <input type="range" id="gain" min="1" max="10" value="5"><span id="feel" role="status">Smooth</span></label><div class="ir" aria-hidden="true">Sensors <i></i><i></i><i></i><i></i><i></i></div></div></div>
+  </article>
+  <div class="tools"><div><h3>Design</h3><p>AutoCAD, CATIA and MATLAB</p></div><div><h3>Robots and electronics</h3><p>Arduino, Raspberry Pi, RPLidar and sensors</p></div><div><h3>Code</h3><p>Python, C and C++, ROS basics, Ubuntu Linux</p></div></div>
+</div></section>
+
+
+<section class="band" id="study"><div class="in"><h2>Education</h2><p style="font-size:20px;margin-top:18px;max-width:34em">Bachelor of Technology in Mechatronics Engineering, Matn University College, Beirut. September 2021 to June 2024.</p></div></section>
+</main>
+<section class="band end" id="contact"><div class="in">
+  <h2>Want to talk about robots?</h2><p>I’m open to mechatronics and robotics roles too.</p>
+  <div class="mails"><a class="mail" href="mailto:ali@mechatech.me">ali@mechatech.me</a><a class="mail" href="tel:+96171668224">+961 71 668 224</a></div>
+  <div class="acts"><a class="btn" href="assets/Ali_Kanso_Mechatronics_Resume.pdf" download>Download resume</a><button class="btn" id="copy">Copy email</button><a class="btn" href="https://www.linkedin.com/in/ali-k-anso/" target="_blank" rel="noopener">LinkedIn</a><span id="said" role="status"></span></div>
+  <footer><span>© 2026 Ali Kanso</span><a href="index.html">Back to IT support</a></footer>
+</div></section>
+<script src="copy.js"></script><script src="robots.js"></script>
+</body>
+</html>
